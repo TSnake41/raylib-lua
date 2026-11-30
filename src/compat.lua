@@ -40,12 +40,12 @@ end
 -- math metamethods
 ffi.metatype("Vector2", {
   __index = function (v, i)
-      return i == 0 and v.x or i == 1 and v.y or error "Invalid operation."
+      return i == 1 and v.x or i == 2 and v.y or error "Invalid operation."
   end,
   __newindex = function (v, i, value)
-      if i == 0 then
+      if i == 1 then
           v.x = value
-      elseif i == 1 then
+      elseif i == 2 then
           v.y = value
       else
           error "Invalid operation."
@@ -99,14 +99,14 @@ ffi.metatype("Vector2", {
 
 ffi.metatype("Vector3", {
   __index = function (v, i)
-      return i == 0 and v.x or i == 1 and v.y or i == 2 and v.z or error "Invalid operation."
+      return i == 1 and v.x or i == 2 and v.y or i == 3 and v.z or error "Invalid operation."
   end,
   __newindex = function (v, i, value)
-      if i == 0 then
+      if i == 1 then
           v.x = value
-      elseif i == 1 then
-          v.y = value
       elseif i == 2 then
+          v.y = value
+      elseif i == 3 then
           v.z = value
       else
           error "Invalid operation."
